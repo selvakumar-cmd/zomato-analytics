@@ -1,7 +1,7 @@
 -- ============================================================
--- ZOMATO INDIA RESTAURANT ANALYTICS — SQL ANALYSIS
--- Author: SELVAKUMAR-ANALYST
--- Dataset: 1,280+ restaurants across 15 Indian cities
+-- ZOMATO TAMIL NADU RESTAURANT ANALYTICS — SQL ANALYSIS
+-- Author: Selvakumar (selvakumar-cmd)
+-- Dataset: 1,260 restaurants across 12 Tamil Nadu cities
 -- ============================================================
 
 -- ============================================================

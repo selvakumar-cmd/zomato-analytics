@@ -2,12 +2,11 @@ import streamlit as st
 import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
-import plotly.figure_factory as ff
-import numpy as np
 import base64
 import os
 
 # ── Helper for Image Base64 ───────────────────────────────────
+@st.cache_data
 def get_base64_image(image_path):
     if os.path.exists(image_path):
         with open(image_path, "rb") as img_file:
@@ -533,7 +532,7 @@ with st.sidebar:
 
     st.markdown("---")
     st.caption(f"📊 {len(df):,} restaurants · {df['City'].nunique()} cities")
-    st.markdown("[🔗 GitHub Repo](https://github.com/SELVAKUMAR-ANALYST/zomato-analytics)")
+    st.markdown("[🔗 GitHub Repo](https://github.com/selvakumar-cmd/zomato-analytics)")
 
 # ── Apply Filters ─────────────────────────────────────────────
 df_f = df.copy()
@@ -596,6 +595,10 @@ st.markdown(f"""
 </div>
 """, unsafe_allow_html=True)
 
+if total == 0:
+    st.warning("No restaurants match the selected filters. Adjust the filters in the sidebar to view analytics.")
+    st.stop()
+
 # ── Chart Theme Helper ────────────────────────────────────────
 def style_fig(fig, height=380):
     fig.update_layout(
@@ -636,14 +639,14 @@ with tab1:
         fig = px.bar(city_data, x='City', y='Count', color='Count',
                      color_continuous_scale=ZOMATO_REDS, template='plotly_dark')
         fig.update_traces(marker_line_width=0, marker_cornerradius=6)
-        st.plotly_chart(style_fig(fig), use_container_width=True)
+        st.plotly_chart(style_fig(fig), width="stretch")
 
     with col2:
         st.markdown('<div class="sec-title"><span class="sec-dot"></span>Rating Distribution</div>', unsafe_allow_html=True)
         fig = px.histogram(df_f, x='Rating', nbins=30,
                            color_discrete_sequence=['#E23744'], template='plotly_dark')
         fig.update_traces(marker_line_width=0, marker_cornerradius=4)
-        st.plotly_chart(style_fig(fig), use_container_width=True)
+        st.plotly_chart(style_fig(fig), width="stretch")
 
     col3, col4 = st.columns(2)
 
@@ -657,7 +660,7 @@ with tab1:
             textinfo='label+percent',
             marker=dict(line=dict(color='#06060c', width=3))
         )
-        st.plotly_chart(style_fig(fig, 350), use_container_width=True)
+        st.plotly_chart(style_fig(fig, 350), width="stretch")
 
     with col4:
         st.markdown('<div class="sec-title"><span class="sec-dot"></span>Price vs Rating Bubble</div>', unsafe_allow_html=True)
@@ -665,7 +668,7 @@ with tab1:
                          color='Rating', color_continuous_scale='RdYlGn',
                          hover_name='Restaurant_Name', hover_data=['City'],
                          template='plotly_dark', opacity=0.7)
-        st.plotly_chart(style_fig(fig, 350), use_container_width=True)
+        st.plotly_chart(style_fig(fig, 350), width="stretch")
 
     # Treemap
     st.markdown('<div class="sec-title"><span class="sec-dot"></span>Price Category Market Share</div>', unsafe_allow_html=True)
@@ -678,7 +681,7 @@ with tab1:
         marker=dict(cornerradius=8),
         hovertemplate='<b>%{label}</b><br>Count: %{value}<extra></extra>'
     )
-    st.plotly_chart(style_fig(fig, 280), use_container_width=True)
+    st.plotly_chart(style_fig(fig, 280), width="stretch")
 
 # ══════════════════════════════════════════════════════════════
 # TAB 2 — CITY DEEP-DIVE
@@ -705,7 +708,7 @@ with tab2:
                      text=s['Avg_Rating'].apply(lambda x: f'{x:.2f}'))
         fig.update_traces(textposition='outside', textfont_size=11, marker_cornerradius=6)
         h = max(380, len(s) * 34)
-        st.plotly_chart(style_fig(fig, h), use_container_width=True)
+        st.plotly_chart(style_fig(fig, h), width="stretch")
 
     with col2:
         st.markdown('<div class="sec-title"><span class="sec-dot"></span>City Cost Comparison</div>', unsafe_allow_html=True)
@@ -715,7 +718,7 @@ with tab2:
                      template='plotly_dark',
                      text=s['Avg_Cost'].apply(lambda x: f'₹{x:.0f}'))
         fig.update_traces(textposition='outside', textfont_size=11, marker_cornerradius=6)
-        st.plotly_chart(style_fig(fig, h), use_container_width=True)
+        st.plotly_chart(style_fig(fig, h), width="stretch")
 
     # Online adoption
     st.markdown('<div class="sec-title"><span class="sec-dot"></span>Online Order Adoption %</div>', unsafe_allow_html=True)
@@ -726,13 +729,13 @@ with tab2:
                  template='plotly_dark',
                  text=s['Online_Pct'].apply(lambda x: f'{x}%'))
     fig.update_traces(textposition='outside', textfont_size=11, marker_cornerradius=6)
-    st.plotly_chart(style_fig(fig, h), use_container_width=True)
+    st.plotly_chart(style_fig(fig, h), width="stretch")
 
     # Table
     st.markdown('<div class="sec-title"><span class="sec-dot"></span>Performance Summary</div>', unsafe_allow_html=True)
     d = city_stats.sort_values('Restaurants', ascending=False).copy()
     d.columns = ['City', 'Restaurants', 'Avg Rating', 'Avg Cost (₹)', 'Total Votes', 'Online %']
-    st.dataframe(d, use_container_width=True, hide_index=True)
+    st.dataframe(d, width="stretch", hide_index=True)
 
 # ══════════════════════════════════════════════════════════════
 # TAB 3 — CUISINE ANALYSIS (NEW!)
@@ -760,7 +763,7 @@ with tab3:
                      text='Count')
         fig.update_traces(textposition='outside', textfont_size=11, marker_cornerradius=6)
         fig.update_layout(yaxis={'categoryorder': 'total ascending'})
-        st.plotly_chart(style_fig(fig, 480), use_container_width=True)
+        st.plotly_chart(style_fig(fig, 480), width="stretch")
 
     with col2:
         st.markdown('<div class="sec-title"><span class="sec-dot"></span>Cuisine Market Share</div>', unsafe_allow_html=True)
@@ -773,7 +776,7 @@ with tab3:
             textinfo='label+percent',
             marker=dict(line=dict(color='#06060c', width=2))
         )
-        st.plotly_chart(style_fig(fig, 480), use_container_width=True)
+        st.plotly_chart(style_fig(fig, 480), width="stretch")
 
     # Cuisine by city heatmap
     st.markdown('<div class="sec-title"><span class="sec-dot"></span>Top Cuisines × City Heatmap</div>', unsafe_allow_html=True)
@@ -795,7 +798,7 @@ with tab3:
         xaxis_title='', yaxis_title='',
         xaxis=dict(side='top', tickangle=-30),
     )
-    st.plotly_chart(style_fig(fig, max(350, len(heatmap_pivot) * 30)), use_container_width=True)
+    st.plotly_chart(style_fig(fig, max(350, len(heatmap_pivot) * 30)), width="stretch")
 
     # Correlation Heatmap
     st.markdown('<div class="sec-title"><span class="sec-dot"></span>📊 Correlation Heatmap</div>', unsafe_allow_html=True)
@@ -808,7 +811,7 @@ with tab3:
                     aspect='auto')
     fig.update_layout(xaxis_title='', yaxis_title='')
     fig.update_traces(textfont=dict(size=14, color='white'))
-    st.plotly_chart(style_fig(fig, 380), use_container_width=True)
+    st.plotly_chart(style_fig(fig, 380), width="stretch")
 
 # ══════════════════════════════════════════════════════════════
 # TAB 4 — INSIGHTS & IMPACT
@@ -818,13 +821,39 @@ with tab4:
 
     st.markdown('<div class="sec-title"><span class="sec-dot"></span>Key Business Findings</div>', unsafe_allow_html=True)
 
+    city_counts = df_f['City'].value_counts()
+    top_city = city_counts.index[0]
+    top_city_cnt = int(city_counts.iloc[0])
+    top_city_share = round(top_city_cnt / total * 100, 1)
+
+    best_rated_city = city_stats.loc[city_stats['Avg_Rating'].idxmax(), 'City']
+    best_city_rating = round(float(city_stats['Avg_Rating'].max()), 2)
+
+    low_comp_cities = city_stats[city_stats['Restaurants'] <= 100].sort_values('Avg_Rating', ascending=False)['City'].head(3).tolist()
+    low_comp_str = ", ".join(low_comp_cities) if low_comp_cities else top_city
+
+    price_counts = df_f['Price_Category'].value_counts()
+    top_price = price_counts.index[0]
+    top_price_pct = round(price_counts.iloc[0] / total * 100, 1)
+
+    fine_df = df_f[df_f['Restaurant_Type'] == 'Fine Dining']
+    other_df = df_f[df_f['Restaurant_Type'] != 'Fine Dining']
+    if len(fine_df) > 0 and len(other_df) > 0:
+        rating_diff = round(float(fine_df['Rating'].mean() - other_df['Rating'].mean()), 2)
+        fine_text = f"Fine Dining averages {fine_df['Rating'].mean():.2f}★ ({rating_diff:+.2f} vs other formats). Higher dining tiers correlate with stronger quality perception."
+    else:
+        fine_text = f"Current selection averages {avg_rating:.2f}★ across {df_f['Restaurant_Type'].nunique()} restaurant format(s)."
+
+    top_3_cuisines = ", ".join(cuisine_counts['Cuisine'].head(3).tolist()) if len(cuisine_counts) > 0 else "N/A"
+    offline_pct = round(100 - online_pct, 1)
+
     insights = [
-        ("🏙️ Chennai Market Saturation", "300+ restaurants — highest competition. New entrants face maximum barrier to entry here."),
-        ("📱 Online Order Traction", "Restaurants with online ordering get +25% higher customer engagement and vote volumes in TN."),
-        ("💰 Mid-Range Gold Sweetspot", "40% of market is affordable/mid-range (₹300–₹600). Premium segment is growing rapidly in Coimbatore."),
-        ("⭐ Fine Dining Premium", "Fine dining restaurants average 0.5 higher ratings. Tamil Nadu customers highly value premium hospitality."),
-        ("🌆 Tier-2 Growth Opportunities", "Madurai, Trichy, and Salem show low competition + high value scores. Best cities for local food startups."),
-        ("🍛 South Indian & Chettinad Dominance", "This culinary combination dominates all 12 cities, followed closely by Fast Food & Biryani."),
+        (f"🏙️ {top_city} Leads Market Supply", f"{top_city_cnt:,} restaurants ({top_city_share}% of filtered market) — highest competition and barrier to entry."),
+        ("📱 Online Ordering Adoption", f"{online_pct}% of outlets accept online orders, while {offline_pct}% remain offline — highlighting digital onboarding potential."),
+        (f"💰 {top_price} Segment Dominates", f"{top_price} accounts for {top_price_pct}% of outlets across the selected cities, showing clear demand concentration."),
+        ("⭐ Fine Dining Quality Edge", fine_text),
+        (f"🌆 High-Rating Growth Markets", f"{best_rated_city} leads average ratings ({best_city_rating}★). Emerging markets like {low_comp_str} combine lower competition with strong ratings."),
+        ("🍛 Top Trending Cuisines", f"{top_3_cuisines} lead cuisine availability across {df_f['City'].nunique()} Tamil Nadu cities in this view."),
     ]
 
     ins_html = ""
@@ -845,7 +874,7 @@ with tab4:
         fig = px.bar(ps, x='Price_Category', y='Count', color='Avg_Rating',
                      color_continuous_scale='RdYlGn', text='Count', template='plotly_dark')
         fig.update_traces(textposition='outside', textfont_size=12, marker_cornerradius=6)
-        st.plotly_chart(style_fig(fig), use_container_width=True)
+        st.plotly_chart(style_fig(fig), width="stretch")
 
     with col2:
         st.markdown('<div class="sec-title"><span class="sec-dot"></span>Online Order Impact</div>', unsafe_allow_html=True)
@@ -860,7 +889,7 @@ with tab4:
             text=os_data['Avg_Votes'].apply(lambda x: f'{x:.0f}'),
             textposition='outside', marker_cornerradius=6))
         fig.update_layout(template='plotly_dark', showlegend=False)
-        st.plotly_chart(style_fig(fig), use_container_width=True)
+        st.plotly_chart(style_fig(fig), width="stretch")
 
     # Restaurant Type
     if 'Restaurant_Type' in df_f.columns:
@@ -870,7 +899,7 @@ with tab4:
         fig = px.bar(td, x='Count', y='Type', orientation='h', color='Count',
                      color_continuous_scale=ZOMATO_REDS, template='plotly_dark', text='Count')
         fig.update_traces(textposition='outside', textfont_size=11, marker_cornerradius=6)
-        st.plotly_chart(style_fig(fig, 340), use_container_width=True)
+        st.plotly_chart(style_fig(fig, 340), width="stretch")
 
 # ══════════════════════════════════════════════════════════════
 # TAB 5 — TOP PERFORMERS
@@ -886,7 +915,7 @@ with tab5:
             ['Restaurant_Name', 'City', 'Rating', 'Cost_For_Two', 'Votes']
         ].reset_index(drop=True)
         tr.index += 1
-        st.dataframe(tr, use_container_width=True)
+        st.dataframe(tr, width="stretch")
 
     with col2:
         st.markdown('<div class="sec-title"><span class="sec-dot"></span>Top 10 Value-for-Money</div>', unsafe_allow_html=True)
@@ -894,7 +923,7 @@ with tab5:
             ['Restaurant_Name', 'City', 'Rating', 'Cost_For_Two', 'Value_Score']
         ].reset_index(drop=True)
         tv.index += 1
-        st.dataframe(tv, use_container_width=True)
+        st.dataframe(tv, width="stretch")
 
     # Most Voted Chart
     st.markdown('<div class="sec-title"><span class="sec-dot"></span>Most Popular by Votes</div>', unsafe_allow_html=True)
@@ -905,7 +934,7 @@ with tab5:
                  text=top_v['Votes'].apply(lambda x: f'{x:,}'))
     fig.update_traces(textposition='outside', textfont_size=11, marker_cornerradius=6)
     fig.update_layout(yaxis={'categoryorder': 'total ascending'})
-    st.plotly_chart(style_fig(fig, 420), use_container_width=True)
+    st.plotly_chart(style_fig(fig, 420), width="stretch")
 
     # Search
     st.markdown('<div class="sec-title"><span class="sec-dot"></span>🔍 Search Restaurant</div>', unsafe_allow_html=True)
@@ -914,7 +943,7 @@ with tab5:
         res = df_f[df_f['Restaurant_Name'].str.contains(search, case=False, na=False)]
         if len(res) > 0:
             st.dataframe(res[['Restaurant_Name', 'City', 'Area', 'Rating', 'Cost_For_Two', 'Online_Order', 'Votes']],
-                        use_container_width=True, hide_index=True)
+                        width="stretch", hide_index=True)
         else:
             st.warning("No restaurants found.")
 
@@ -942,13 +971,13 @@ with tab5:
 # ── Footer ────────────────────────────────────────────────────
 st.markdown("""
 <div class="app-footer">
-    <div class="footer-brand">🍽️ Zomato India Analytics</div>
+    <div class="footer-brand">🍽️ Zomato Tamil Nadu Analytics</div>
     <div class="footer-sub">Built by Selvakumar · Data Analyst Portfolio Project</div>
     <div class="footer-links">
-        <a href="https://github.com/SELVAKUMAR-ANALYST/zomato-analytics" target="_blank">GitHub</a>
-        <a href="#">LinkedIn</a>
-        <a href="#">Resume</a>
+        <a href="https://github.com/selvakumar-cmd/zomato-analytics" target="_blank">GitHub</a>
+        <a href="https://www.linkedin.com/in/contact-selvakumar" target="_blank">LinkedIn</a>
+        <a href="https://zomato-analytics-selvakumar.streamlit.app/" target="_blank">Live App</a>
     </div>
-    <div class="footer-tech">Python · Pandas · NumPy · Plotly · SQL · Streamlit · EDA · Data Visualization</div>
+    <div class="footer-tech">Python · Pandas · Plotly · SQL · Streamlit · EDA · Data Visualization</div>
 </div>
 """, unsafe_allow_html=True)

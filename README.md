@@ -1,4 +1,4 @@
-# 🍽️ Zomato India Restaurant Analytics
+# 🍽️ Zomato Tamil Nadu Restaurant Analytics
 
 ![Python](https://img.shields.io/badge/Python-3.8+-blue?style=for-the-badge&logo=python)
 ![Pandas](https://img.shields.io/badge/Pandas-Data%20Analysis-green?style=for-the-badge&logo=pandas)
@@ -16,9 +16,9 @@
 
 ## 📌 Project Overview
 
-A comprehensive **Exploratory Data Analysis (EDA)** of 1,280+ restaurants across **15 major Indian cities** using Zomato data. This project uncovers hidden patterns in India's food delivery market through advanced data analytics and visualization.
+A comprehensive **Exploratory Data Analysis (EDA)** of **1,260 restaurants** across **12 major Tamil Nadu cities** (Chennai, Coimbatore, Madurai, Trichy, Salem, Tiruppur, Vellore, Thanjavur, Tirunelveli, Tuticorin, Kanyakumari, and Erode) using Zomato-style restaurant data. This project uncovers regional patterns in Tamil Nadu's food & dining market through interactive visualizations and statistical analysis.
 
-> **Business Problem**: Zomato wants to understand restaurant performance across India to help new restaurant owners make data-driven decisions on location, cuisine type, and pricing strategy.
+> **Business Problem**: Help new restaurant owners and food startups in Tamil Nadu make data-driven decisions on city selection, cuisine mix, pricing tier, and online delivery strategy.
 
 ---
 
@@ -26,12 +26,12 @@ A comprehensive **Exploratory Data Analysis (EDA)** of 1,280+ restaurants across
 
 | # | Insight | Impact |
 |---|---------|--------|
-| 1 | **Bangalore leads** with 180+ restaurants | Highest competition market |
-| 2 | **North Indian cuisine** dominates all cities | Must-offer for new restaurants |
-| 3 | **65% restaurants** offer online ordering | 35% missing delivery revenue |
-| 4 | **Fine Dining** has 40% higher ratings on average | Quality correlates with price |
-| 5 | **Budget segment** dominates (45% of market) | Mid-range gap = opportunity |
-| 6 | Restaurants with **online orders** get 23% more votes | Digital presence is crucial |
+| 1 | **Chennai leads** with 300 restaurants | Highest market competition in TN |
+| 2 | **Kanyakumari (3.81★) & Thanjavur (3.80★)** top ratings | Strong quality perception in Tier-2/3 cities |
+| 3 | **64.6% restaurants** offer online ordering | 35.4% still missing delivery reach |
+| 4 | **Fine Dining** averages 4.32★ vs 3.65★ for others | +0.67★ higher customer rating |
+| 5 | **Affordable (44.9%) + Budget (22.6%)** lead volume | 67.5% of outlets serve value dining |
+| 6 | **North Indian, Bakery, Chinese & Chettinad** lead | Core menu drivers across all 12 TN cities |
 
 ---
 
@@ -82,11 +82,12 @@ Zomato_Analytics_Project/
 │
 ├── 📓 zomato_analysis.py       ← Main EDA script
 ├── 🌐 app.py                   ← Streamlit Interactive Dashboard
+├── 🗄️ zomato_sql_analysis.sql  ← SQL Business Queries
 ├── 📄 README.md                ← Project documentation
 ├── 📄 requirements.txt         ← Python dependencies
 │
 ├── 📁 dataset/
-│   ├── zomato_raw.csv          ← Raw dataset (1,280 records)
+│   ├── zomato_raw.csv          ← Raw dataset (1,260 records)
 │   └── zomato_cleaned.csv      ← Cleaned & feature-engineered data
 │
 └── 📁 charts/
@@ -106,7 +107,7 @@ Zomato_Analytics_Project/
 
 ### Step 1: Clone the Repository
 ```bash
-git clone https://github.com/selvakumar/zomato-analytics.git
+git clone https://github.com/selvakumar-cmd/zomato-analytics.git
 cd Zomato_Analytics_Project
 ```
 
@@ -133,7 +134,7 @@ Then open your browser at `http://localhost:8501` 🚀
 - ✅ **Data Cleaning** — Missing value treatment, duplicate removal, type conversion
 - ✅ **Feature Engineering** — Value Score, Price Category columns added
 - ✅ **City-wise Analysis** — Restaurant count, avg rating per city
-- ✅ **Cuisine Popularity** — Top 10 cuisines across India
+- ✅ **Cuisine Popularity** — Top cuisines across Tamil Nadu (including Chettinad, Biryani, South Indian)
 - ✅ **Price vs Rating** — Bubble chart with vote popularity
 - ✅ **Online Order Impact** — Rating & cost comparison
 - ✅ **Price Category Analysis** — Budget to Luxury segmentation
@@ -145,11 +146,11 @@ Then open your browser at `http://localhost:8501` 🚀
 
 ## 💼 Business Recommendations
 
-1. **New restaurants** should launch in Tier-2 cities (Indore, Bhopal, Lucknow) — lower competition, growing market
-2. **Must offer North Indian + Chinese** cuisine combo for maximum reach
-3. **Enable online ordering** — restaurants with delivery get 23% more customer engagement
-4. **Price sweet spot** is ₹300–₹600 for two — highest volume segment
-5. **Fine Dining** restaurants should focus on table booking — improves perception and ratings
+1. **Expand into Tier-2 TN cities** (Madurai, Trichy, Salem) — lower competition with strong average ratings
+2. **Offer multi-cuisine core menus** pairing regional favorites (Chettinad, South Indian, Biryani) with North Indian & Chinese
+3. **Onboard the offline 35.4%** — enabling online ordering captures delivery demand across Tier-1 & Tier-2 markets
+4. **Target the Affordable / Budget sweet spot** (`₹100–₹600` for two), which represents 67.5% of the Tamil Nadu market
+5. **Invest in Fine Dining ambiance & table booking** — Fine Dining outlets average 4.32★ (+0.67★ above other formats)
 
 ---
 
